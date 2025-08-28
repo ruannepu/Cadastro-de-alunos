@@ -1,0 +1,31 @@
+s<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Alunos</title>
+</head>
+<body>
+    <h1>Cadastro de Alunos</h1>
+    <form method="POST" action="/cadastrar"></form>
+    <label for="nome">Nome:</label>
+<input type="text" name="nome" id="nome">
+
+<label for="email">Email:</label>
+<input type="email" name="email" id="email">
+
+<label for="idade">Idade:</label>
+<input type="number" name="idade" id="idade">
+
+<button type="submit">Cadastrar</button>
+</form>
+
+<h2>Alunos Cadastrados</h2>
+<ul>
+    {% for aluno in alunos %}
+        <li>{{ aluno.nome }} - {{ aluno.email }} - {{ aluno.idade }}</li>
+    {% endfor %}
+</ul>
+
+</body>
+</html>
